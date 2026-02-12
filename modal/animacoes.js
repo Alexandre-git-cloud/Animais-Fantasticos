@@ -24,7 +24,7 @@ initTabNav();
 
 function initAccordion() {
   const accordionList = document.querySelectorAll(
-    "[data-anime='accordion'] dt"
+    "[data-anime='accordion'] dt",
   );
   const activeClass = "ativo";
   if (accordionList.length) {
@@ -45,7 +45,7 @@ initAccordion();
 
 function initScrollSuave() {
   const linksInternos = document.querySelectorAll(
-    '[data-menu="suave"] a[href^="#"]'
+    '[data-menu="suave"] a[href^="#"]',
   );
 
   function scrollToSection(event) {
@@ -75,9 +75,8 @@ function initAnimacaoScroll() {
       sections.forEach((section) => {
         const sectionTop = section.getBoundingClientRec().top;
         const isSectionVisible = sectionTop - windowMetade < 0;
-        if (isSectionVisible) {
-          section.classList.add("ativo");
-        } else {
+        if (isSectionVisible) section.classList.add("ativo");
+        else if (section.classList.contains("ativo")) {
           section.classList.remove("ativo");
         }
       });
